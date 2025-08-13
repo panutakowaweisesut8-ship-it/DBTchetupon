@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>กิจกรรมชมรม - แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for shadcn/ui components, if needed */
+    .bg-card { background-color: #fff; }
+    .text-card-foreground { color: #020817; }
+    .border { border-width: 1px; border-color: #e2e8f0; }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+    .text-muted-foreground { color: #64748b; }
+    .bg-secondary { background-color: #f1f5f9; }
+    .text-secondary-foreground { color: #0f172a; }
+    .bg-primary { background-color: #9333ea; } /* Purple-600 */
+    .text-primary-foreground { color: #ffffff; }
+    .hover\:bg-primary\/90:hover { background-color: rgba(147, 51, 234, 0.9); }
+    .border-input { border-color: #e2e8f0; }
+    .bg-background { background-color: #ffffff; }
+    .hover\:bg-accent:hover { background-color: #f1f5f9; }
+    .hover\:text-accent-foreground:hover { color: #0f172a; }
+    .ring-offset-background { --tw-ring-offset-color: #ffffff; }
+    .focus-visible\:ring-ring:focus-visible { --tw-ring-color: #9333ea; } /* Purple-600 */
+  </style>
+</head>
+<body class="font-sans">
+   <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <a href="index.html" class="flex items-center space-x-3 text-xl font-bold text-purple-600">
+          <img
+            src="โลโก้วิทยาลัย.png"
+            alt="โลโก้แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล"
+            width="40"
+            height="40"
+            class="w-10 h-10 object-contain"
+          />
+          <span class="hidden sm:inline">แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</span>
+          <span class="sm:hidden">แผนกเทคโนโลยี</span>
+        </a>
+        <div class="hidden md:flex space-x-6">
+          <a href="index.html" class="text-gray-700 hover:text-purple-600 transition-colors">หน้าแรก</a>
+          <a href="Class Schedule.html" class="text-gray-700 hover:text-purple-600 transition-colors">ตรางเรียน</a>
+          <a href="Room Schedule.html" class="text-gray-700 hover:text-purple-600 transition-colors">ตรางห้อง</a>
+          <a href="Club Activities.html" class="text-gray-700 hover:text-purple-600 transition-colors">กิจกรรมชมรม</a>
+          <a href="Vocational Quiz.html" class="text-gray-700 hover:text-purple-600 transition-colors">แบบทดสอบวิชาชีพ</a>
+          <a href="Teachers.html" class="text-gray-700 hover:text-purple-600 transition-colors">ครูบุคลากร</a>
+          <a href="Interest Form.php" class="text-gray-700 hover:text-purple-600 transition-colors">แบบฟอร์มความสนใจ</a>
+          <a href="Contact Department.html" class="text-gray-700 hover:text-purple-600 transition-colors">ติดต่อแผนก</a>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-700 hover:text-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-6 w-6">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+          <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-6 w-6 hidden">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="md:hidden pb-4 hidden">
+        <div class="flex flex-col space-y-2">
+          <a href="index.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">หน้าแรก</a>
+          <a href="Class Schedule.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ตรางเรียน</a>
+          <a href="Room Schedule.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ตรางห้อง</a>
+          <a href="Club Activities.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">กิจกรรมชมรม</a>
+          <a href="Vocational Quiz.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">แบบทดสอบวิชาชีพ</a>
+          <a href="Teachers.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ครูบุคลากร</a>
+          <a href="Interest Form.php" class="text-gray-700 hover:text-purple-600 transition-colors">แบบฟอร์มความสนใจ</a>
+          <a href="Contact Department.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ติดต่อแผนก</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="min-h-screen bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-8">
+        <div class="mb-4">
+          <img
+            src="โลโก้แผนก.jpg"
+            alt="Business Computer Logo"
+            width="120"
+            height="120"
+            class="mx-auto"
+          />
+        </div>
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">กิจกรรมชมรม</h1>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          ร่วมกิจกรรมชมรมต่างๆ ของแผนกวิชาเทคโนโลยีธุรกิจดิจิทัล เพื่อพัฒนาทักษะและสร้างประสบการณ์ที่หลากหลาย
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- ขอเชิญร่วมบริจาค -->
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 bg-purple-100 rounded-lg text-purple-600">
+                <svg xmlns="c:\Users\IZXXIV\Desktop\34\รูป\ภาพชมรมบริจาค.jpg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code w-6 h-6">
+                  <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold leading-none tracking-tight">ขอเชิญร่วมบริจาค</h3>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <div class="mb-4">
+              <img
+                src="ภาพชมรมบริจาค.jpg"
+                alt="ขอเชิญร่วมบริจาค"
+                width="400"
+                height="300"
+                class="w-full h-48 object-cover rounded-lg"
+              />
+            </div>
+            <p class="text-sm text-muted-foreground text-gray-600 mb-4 leading-relaxed">
+             ชมรมวิชาชีพเทคโนโลยีธุรกิจดิจิทัล วิทยาลัยพณิชยการเชตุพน
+ขอเชิญชวนร่วมแบ่งปัน “โอกาส” ให้น้องๆ นักเรียนที่ขาดแคลน 
+ถุงเท้า  รองเท้าผ้าใบ รองเท้านักเรียน  อุปกรณ์กีฬา หรืออาจเป็นสิ่งของเล็กน้อยสำหรับน้องๆ ที่ขาดแคลน 
+จุดรับบริจาค: ห้องปกครอง วิทยาลัยพณิชยการเชตุพน,
+ตั้งแต่วันนี้ – 24 กรกฎาคม 2568,
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">การมีน้ำใจ</span>
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">ความเมตรา</span>
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">รู้จักแบ่งปัน</span>
+            </div>
+          </div>
+        </div>
+
+        <!--  กิจกรรม English Delivery : Native Fun @ Your Club  กิจกรรมการประชาสัมพันธ์จาก Major Cineplex และการเฉลยพี่ - น้องบัดดี้  -->
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 bg-purple-100 rounded-lg text-purple-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gamepad-2 w-6 h-6">
+                  <path d="M6 12H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/><path d="M6 12v4a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-4"/><path d="M12 12v6"/><path d="M12 18h4"/><path d="M12 18h-4"/><path d="M17 20v2"/><path d="M19 20v2"/><path d="M17 22h2"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold leading-none tracking-tight"> กิจกรรม English Delivery : Native Fun @ Your Club  กิจกรรมการประชาสัมพันธ์จาก Major Cineplex และการเฉลยพี่ - น้องบัดดี้ </h3>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <div class="mb-4">
+              <img
+                src="ภาพชมรมพี่รหัส.jpg"
+                alt=" กิจกรรม English Delivery : Native Fun @ Your Club  กิจกรรมการประชาสัมพันธ์จาก Major Cineplex และการเฉลยพี่ - น้องบัดดี้ "
+                width="400"
+                height="300"
+                class="w-full h-48 object-cover rounded-lg"
+              />
+            </div>
+            <p class="text-sm text-muted-foreground text-gray-600 mb-4 leading-relaxed">
+             17 ก.ค. 68 กิจกรรม English Delivery : Native Fun @ Your Club  กิจกรรมการประชาสัมพันธ์จาก Major Cineplex และการเฉลยพี่ - น้องบัดดี้  บรรยากาศของกิจกรรมเป็นไปด้วยความสนุก ได้ทั้งความรู้และความสนุกสนาน ณ หอประชุมเฉลิมพระเกียรติ อาคาร 7 ชั้น 2 วิทยาลัยพณิชยการเชตุพน
+#เชตุพนคนคุณภาพ
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">มิตรภาพที่ดี</span>
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">ความสามัคคี</span>
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">ความพยาม</span>
+            </div>
+          </div>
+        </div>
+
+        <!--  My Idol -->
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 bg-purple-100 rounded-lg text-purple-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trophy w-6 h-6">
+                  <path d="M8 21h8"/><path d="M12 17.75V21"/><path d="M12 17.75a2 2 0 0 0 2 2h2.25L22 14L12 2 2 14l5.75 5.75H10a2 2 0 0 0 2-2Z"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold leading-none tracking-tight"> My Idol/h3>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <div class="mb-4">
+              <img
+                src="myidol.jpg"
+                alt=" My Idol"
+                width="400"
+                height="300"
+                class="w-full h-48 object-cover rounded-lg"
+              />
+            </div>
+            <p class="text-sm text-muted-foreground text-gray-600 mb-4 leading-relaxed">
+              วันพฤหัสบดีที่ 31 กรกฎาคม 2568 ชมรมวิชาชีพดทคโนโลยีธุรกิจดิจิทัล วิทยาลัยพณิชยการเชตุพน ได้จัดกิจกรรม My Idol  เพื่อให้ผู้เรียนได้หาแรงบัลดาลใจจาก Idol ของตนเอง  และกิจกรรมกินวิบากรรม ที่สร้างความสนุกสนานให้แก่นักเรียน นักศึกษา ณ หอประชุมเฉลิมพระเกียรติ อาคาร 7 ชั้น 2 วิทยาลัยพณิชยการเชตุพน
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">ความสามัคคี</span>
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">มีน้ำใจนักกีฬา</span>
+            </div>
+          </div>
+        </div>
+
+        <!--  ROV ESPORTS -->
+        <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow">
+          <div class="flex flex-col space-y-1.5 p-6">
+            <div class="flex items-center gap-3 mb-2">
+              <div class="p-2 bg-purple-100 rounded-lg text-purple-600">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users w-6 h-6">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-semibold leading-none tracking-tight"> ROV ESPORTS</h3>
+            </div>
+          </div>
+          <div class="p-6 pt-0">
+            <div class="mb-4">
+              <img
+                src="ROV ESPORTS.jpg"
+                alt=" ROV ESPORTS"
+                width="400"
+                height="300"
+                class="w-full h-48 object-cover rounded-lg"
+              />
+            </div>
+            <p class="text-sm text-muted-foreground text-gray-600 mb-4 leading-relaxed">
+             กิจกรรมชมรมวิชาชีพ เทคโนโลยีธุรกิจดิจิทัล ￼วันพฤหัสบดีที่ 7 สิงหาคม 2568 ขอเชิญพี่ๆน้องๆ เข้าร่วมชมและลงแข่งขัน ROV ESPORTS สุดมันส์
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">ความสามัคคี</span>
+              <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80">การมีน้ำใจ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</h3>
+          <p class="text-gray-300">พัฒนาทักษะด้านเทคโนโลยีสมัยใหม่ เตรียมความพร้อมสู่อนาคตดิจิทัล</p>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4">เมนูหลัก</h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="Class Schedule.html" class="text-gray-300 hover:text-white">
+                ตารางเรียน
+              </a>
+            </li>
+            <li>
+              <a href="Room Schedule.html" class="text-gray-300 hover:text-white">
+                ตารางห้อง
+              </a>
+            </li>
+            <li>
+              <a href="Club Activities.html" class="text-gray-300 hover:text-white">
+                กิจกรรมชมรม
+              </a>
+            </li>
+            <li>
+              <a href="Teachers.html" class="text-gray-300 hover:text-white">
+                ครูบุคลากร
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4">ติดต่อเรา</h4>
+          <div class="space-y-2">
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-4 h-4 mr-2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.94-3.94A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span class="text-gray-300">02-123-4567</span>
+            </div>
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail w-4 h-4 mr-2">
+                <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span class="text-gray-300">dbt chetupon@chetupon.ac.th</span>
+            </div>
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-4 h-4 mr-2">
+                <path d="M12 12.7a1 1 0 1 0 0-1.4A1 1 0 0 0 12 12.7Z"/><path d="M19.4 15C17.2 22.4 12 22.4 12 22.4s-5.2 0-7.4-7.4c-2.2-7.4 4.6-14.2 12-14.2 7.4 0 14.2 6.8 12 14.2Z"/>
+              </svg>
+              <span class="text-gray-300">วิทยาลัยพณิชยการเชตุพน แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+        <p class="text-gray-300">© 2025 แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล. สงวนลิขสิทธิ์.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

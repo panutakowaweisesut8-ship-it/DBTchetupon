@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล วิทยาลัยพณิชยการเชตุพน</title>
+  <script src="https://cdn.tailwindcss.com/"></script>
+  <style>
+    /* Custom styles for shadcn/ui components, if needed */
+    .bg-card { background-color: #fff; }
+    .text-card-foreground { color: #020817; }
+    .border { border-width: 1px; border-color: #e2e8f0; }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+    .text-muted-foreground { color: #64748b; }
+    .bg-primary { background-color: #9333ea; } /* Purple-600 */
+    .text-primary-foreground { color: #ffffff; }
+    .hover\:bg-primary\/90:hover { background-color: rgba(147, 51, 234, 0.9); }
+    .border-input { border-color: #e2e8f0; }
+    .bg-background { background-color: #ffffff; }
+    .hover\:bg-accent:hover { background-color: #f1f5f9; }
+    .hover\:text-accent-foreground:hover { color: #0f172a; }
+    .ring-offset-background { --tw-ring-offset-color: #ffffff; }
+    .focus-visible\:ring-ring:focus-visible { --tw-ring-color: #9333ea; } /* Purple-600 */
+  </style>
+</head>
+<body class="font-sans">
+  <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <a href="index.html" class="flex items-center space-x-3 text-xl font-bold text-purple-600">
+          <img
+            src="โลโก้วิทยาลัย.png"
+            alt="โลโก้แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล"
+            width="40"
+            height="40"
+            class="w-10 h-10 object-contain"
+          />
+          <span class="hidden sm:inline">แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</span>
+          <span class="sm:hidden">แผนกเทคโนโลยี</span>
+        </a>
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex space-x-6">
+          <a href="index.html" class="text-gray-700 hover:text-purple-600 transition-colors">หน้าแรก</a>
+          <a href="Class Schedule.html" class="text-gray-700 hover:text-purple-600 transition-colors">ตรางเรียน</a>
+          <a href="Room Schedule.html" class="text-gray-700 hover:text-purple-600 transition-colors">ตรางห้อง</a>
+          <a href="Club Activities.html" class="text-gray-700 hover:text-purple-600 transition-colors">กิจกรรมชมรม</a>
+          <a href="Vocational Quiz.html" class="text-gray-700 hover:text-purple-600 transition-colors">แบบทดสอบวิชาชีพ</a>
+          <a href="Teachers.html" class="text-gray-700 hover:text-purple-600 transition-colors">ครูบุคลากร</a>
+          <a href="Interest Form.php" class="text-gray-700 hover:text-purple-600 transition-colors">แบบฟอร์มความสนใจ</a>
+          <a href="Contact Department.html" class="text-gray-700 hover:text-purple-600 transition-colors">ติดต่อแผนก</a>
+        </div>
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-700 hover:text-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu h-6 w-6">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+          <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x h-6 w-6 hidden">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="md:hidden pb-4 hidden">
+        <div class="flex flex-col space-y-2">
+          <a href="index.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">หน้าแรก</a>
+          <a href="Class Schedule.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ตรางเรียน</a>
+          <a href="Room Schedule.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ตรางห้อง</a>
+          <a href="Club Activities.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">กิจกรรมชมรม</a>
+          <a href="Vocational Quiz.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">แบบทดสอบวิชาชีพ</a>
+          <a href="Teachers.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ครูบุคลากร</a>
+          <a href="Interest Form.php" class="text-gray-700 hover:text-purple-600 transition-colors">แบบฟอร์มความสนใจ</a>
+          <a href="Contact Department.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ติดต่อแผนก</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="min-h-screen bg-gradient-to-br from-purple-50 to-purple-100">
+    <!-- Hero Section -->
+    <section class="relative py-20 px-4">
+      <div class="container mx-auto text-center">
+        <div class="mb-8">
+          <img
+            src="โลโก้แผนก.jpg"
+            alt="Digital Technology Department Logo"
+            width="160"
+            height="160"
+            class="mx-auto mb-6"
+          />
+        </div>
+        <h1 class="text-4xl md:text-6xl font-bold text-gray-800 mb-6">
+          แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล
+          <br />
+          วิทยาลัยพณิชยการเชตุพน
+        </h1>
+        <p class="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+          พัฒนาทักษะด้านเทคโนโลยีสมัยใหม่ เตรียมความพร้อมสู่อนาคตดิจิทัล ด้วยหลักสูตรที่ทันสมัยและอาจารย์ผู้เชี่ยวชาญ
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="Class Schedule.html" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-11 px-8 bg-purple-600 hover:bg-purple-700 text-white">
+            ตารางเรียน
+          </a>
+          <a href="Contact Department.html" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 border border-input bg-background hover:bg-accent hover:text-accent-foreground h-11 px-8">
+            ติดต่อแผนก
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Access Cards -->
+    <section class="py-16 px-4">
+      <div class="container mx-auto">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">เมนูหลัก</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+            <a href="Class Schedule.html">
+              <div class="flex flex-col space-y-1.5 p-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar w-8 h-8 text-purple-600 mb-2">
+                  <rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/>
+                </svg>
+                <h3 class="text-lg font-semibold leading-none tracking-tight">ตารางเรียน</h3>
+                <p class="text-sm text-muted-foreground">ดูตารางเรียนของแต่ละชั้นปี</p>
+              </div>
+            </a>
+          </div>
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+            <a href="Room Schedule.html">
+              <div class="flex flex-col space-y-1.5 p-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-open w-8 h-8 text-purple-600 mb-2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+                <h3 class="text-lg font-semibold leading-none tracking-tight">ตารางห้อง</h3>
+                <p class="text-sm text-muted-foreground">ตรวจสอบห้องเรียนว่างในแต่ละช่วงเวลา</p>
+              </div>
+            </a>
+          </div>
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+            <a href="Club Activities.html">
+              <div class="flex flex-col space-y-1.5 p-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-users w-8 h-8 text-purple-600 mb-2">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+                <h3 class="text-lg font-semibold leading-none tracking-tight">กิจกรรมชมรม</h3>
+                <p class="text-sm text-muted-foreground">กิจกรรมและชมรมต่างๆ ของแผนก</p>
+              </div>
+            </a>
+          </div>
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+            <a href="Vocational Quiz.html">
+              <div class="flex flex-col space-y-1.5 p-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-file-text w-8 h-8 text-purple-600 mb-2">
+                  <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>
+                </svg>
+                <h3 class="text-lg font-semibold leading-none tracking-tight">แบบทดสอบวิชาชีพ</h3>
+                <p class="text-sm text-muted-foreground">ทดสอบความรู้ในแต่ละวิชาชีพ</p>
+              </div>
+            </a>
+          </div>
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+            <a href="Teachers.html">
+              <div class="flex flex-col space-y-1.5 p-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-graduation-cap w-8 h-8 text-purple-600 mb-2">
+                  <path d="M21.43 12.79V2.5L11.5 7.25 2.5 2.5v10.29a2 2 0 0 0 .79 1.56l8.66 4.34a2 2 0 0 0 1.68 0l8.66-4.34a2 2 0 0 0 .79-1.56Z"/>
+                  <path d="M2.5 2.5v10.29a2 2 0 0 0 .79 1.56l8.66 4.34a2 2 0 0 0 1.68 0l8.66-4.34a2 2 0 0 0 .79-1.56Z" transform="translate(0 8)"/>
+                  <path d="M11.5 7.25v12.5"/>
+                </svg>
+                <h3 class="text-lg font-semibold leading-none tracking-tight">ครูบุคลากร</h3>
+                <p class="text-sm text-muted-foreground">รายชื่อและข้อมูลครูประจำแผนก</p>
+              </div>
+            </a>
+          </div>
+          <div class="rounded-lg border bg-card text-card-foreground shadow-sm hover:shadow-lg transition-shadow cursor-pointer">
+            <a href="Contact Department.html">
+              <div class="flex flex-col space-y-1.5 p-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-8 h-8 text-purple-600 mb-2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.94-3.94A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+                <h3 class="text-lg font-semibold leading-none tracking-tight">ติดต่อแผนก</h3>
+                <p class="text-sm text-muted-foreground">ข้อมูลการติดต่อและที่อยู่แผนก</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-16 px-4 bg-white">
+      <div class="container mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <h2 class="text-3xl font-bold mb-6 text-gray-800">เกี่ยวกับแผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</h2>
+            <p class="text-gray-600 mb-4">
+              แผนกเทคโนโลยีธุรกิจดิจิทัลมุ่งเน้นการพัฒนาทักษะด้านเทคโนโลยีสารสนเทศ การเขียนโปรแกรม การออกแบบเว็บไซต์
+              และการจัดการฐานข้อมูล
+            </p>
+            <p class="text-gray-600 mb-6">
+              ด้วยหลักสูตรที่ทันสมัยและอุปกรณ์การเรียนการสอนที่ครบครัน เพื่อเตรียมความพร้อมให้นักเรียนก้าวสู่โลกการทำงานในยุคดิจิทัล
+            </p>
+            <a href="Teachers.html" class="inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 h-10 px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90">
+              ดูข้อมูลครูผู้สอน
+            </a>
+          </div>
+          <div>
+            <img
+              src="no2.jpg"
+              alt="Digital Technology Classroom"
+              width="600"
+              height="400"
+              class="rounded-lg shadow-lg w-full h-auto"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</h3>
+          <p class="text-gray-300">พัฒนาทักษะด้านเทคโนโลยีสมัยใหม่ เตรียมความพร้อมสู่อนาคตดิจิทัล</p>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">เมนูหลัก</h4>
+          <ul class="space-y-2">
+            <li>
+              <a href="Class Schedule.html" class="text-gray-300 hover:text-white">
+                ตารางเรียน
+              </a>
+            </li>
+            <li>
+              <a href="Room Schedule.html" class="text-gray-300 hover:text-white">
+                ตารางห้อง
+              </a>
+            </li>
+            <li>
+              <a href="Club Activities.html" class="text-gray-300 hover:text-white">
+                กิจกรรมชมรม
+              </a>
+            </li>
+            <li>
+              <a href="Teachers.html" class="text-gray-300 hover:text-white">
+                ครูบุคลากร
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">ติดต่อเรา</h4>
+          <div class="space-y-2">
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone w-4 h-4 mr-2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.94-3.94A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span class="text-gray-300">02-123-4567</span>
+            </div>
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mail w-4 h-4 mr-2">
+                <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span class="text-gray-300">dbt chetupon@chetupon.ac.th</span>
+            </div>
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin w-4 h-4 mr-2">
+                <path d="M12 12.7a1 1 0 1 0 0-1.4A1 1 0 0 0 12 12.7Z"/><path d="M19.4 15C17.2 22.4 12 22.4 12 22.4s-5.2 0-7.4-7.4c-2.2-7.4 4.6-14.2 12-14.2 7.4 0 14.2 6.8 12 14.2Z"/>
+              </svg>
+              <span class="text-gray-300">วิทยาลัยพณิชยการเชตุพน แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+        <p class="text-gray-300">© 2025 แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล. สงวนลิขสิทธิ์.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      });
+
+      // Close menu when a link is clicked (optional, but good UX)
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        });
+      });
+    });
+  </script>
+</body>
+</html>

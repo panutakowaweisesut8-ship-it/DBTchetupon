@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> ตรางห้อง - แผนกเทคโนโลยีธุรกิจดิจิทัล</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Custom styles for better UI */
+    .bg-card { background-color: #fff; }
+    .text-card-foreground { color: #020817; }
+    .border { border-width: 1px; border-color: #e2e8f0; }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); }
+    .hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+    .text-muted-foreground { color: #64748b; }
+    .bg-badge { background-color: #e2e8f0; }
+    .text-badge-foreground { color: #0f172a; }
+    .bg-primary { background-color: #9333ea; }
+    .text-primary-foreground { color: #ffffff; }
+    .hover\:bg-primary\/90:hover { background-color: rgba(147, 51, 234, 0.9); }
+    .border-input { border-color: #e2e8f0; }
+    .bg-background { background-color: #ffffff; }
+    .hover\:bg-accent:hover { background-color: #f1f5f9; }
+    .hover\:text-accent-foreground:hover { color: #0f172a; }
+    .ring-offset-background { --tw-ring-offset-color: #ffffff; }
+    .focus-visible\:ring-ring:focus-visible { --tw-ring-color: #9333ea; }
+    
+    /* Smooth transitions */
+    * {
+      transition: all 0.2s ease-in-out;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a1a1a1;
+    }
+    
+    /* Focus styles */
+    button:focus,
+    a:focus {
+      outline: 2px solid rgb(147 51 234);
+      outline-offset: 2px;
+    }
+    
+    /* Day button styles */
+    .day-button {
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .day-button.active {
+      background-color: #9333ea;
+      color: white;
+      border-color: #9333ea;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+    
+    .day-button:not(.active) {
+      background-color: white;
+      color: #9333ea;
+      border-color: #e5b4f3;
+    }
+    
+    .day-button:not(.active):hover {
+      background-color: #faf5ff;
+      border-color: #c084fc;
+    }
+    
+    /* Room card animations */
+    .room-card {
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .room-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Statistics cards */
+    .stat-card {
+      transition: transform 0.2s;
+    }
+    
+    .stat-card:hover {
+      transform: scale(1.05);
+    }
+    /* Real-time indicator */
+    .realtime-indicator {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    /* Current period highlight */
+    .current-period {
+      background-color: #fef3c7;
+      border-color: #f59e0b;
+    }
+  </style>
+</head>
+<body class="font-sans bg-gray-50">
+     <!-- Navigation -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center py-4">
+        <a href="index.html" class="flex items-center space-x-3 text-xl font-bold text-purple-600">
+          <img
+            src="โลโก้วิทยาลัย.png"
+            alt="โลโก้แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล"
+            width="40"
+            height="40"
+            class="w-10 h-10 object-contain"
+          />
+          <span class="hidden sm:inline">แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</span>
+          <span class="sm:hidden">แผนกเทคโนโลยี</span>
+        </a>
+        <div class="hidden md:flex space-x-6">
+          <a href="index.html" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">หน้าแรก</a>
+          <a href="Class Schedule.html" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">ตรางเรียน</a>
+          <a href="Room Schedule.html" class="text-purple-600 font-semibold">ตรางห้อง</a>
+          <a href="Club Activities.html" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">กิจกรรมชมรม</a>
+          <a href="Vocational Quiz.html" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">แบบทดสอบวิชาชีพ</a>
+          <a href="Teachers.html" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">ครูบุคลากร</a>
+          <a href="Interest Form.php" class="text-gray-700 hover:text-purple-600 transition-colors">แบบฟอร์มความสนใจ</a>
+          <a href="Contact Department.html" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">ติดต่อแผนก</a>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-700 hover:text-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-500">
+          <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+          <svg id="close-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6 hidden">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobile-menu" class="md:hidden pb-4 border-t border-gray-200 mt-4 hidden">
+        <div class="flex flex-col space-y-2 pt-4">
+          <a href="index.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">หน้าแรก</a>
+          <a href="Class Schedule.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ตรางเรียน</a>
+          <a href="Room Schedule.html" class="text-purple-600 font-semibold py-2 px-4 rounded">ตรางห้อง</a>
+          <a href="Club Activities.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">กิจกรรมชมรม</a>
+          <a href="Vocational Quiz.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">แบบทดสอบวิชาชีพ</a>
+          <a href="Teachers.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ครูบุคลากร</a>
+          <a href="Interest Form.php" class="text-gray-700 hover:text-purple-600 transition-colors">แบบฟอร์มความสนใจ</a>
+          <a href="Contact Department.html" class="text-gray-700 hover:text-purple-600 py-2 px-4 rounded transition-colors">ติดต่อแผนก</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="min-h-screen py-8">
+    <div class="container mx-auto px-4">
+      <!-- Header -->
+      <div class="text-center mb-8">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-600 mx-auto mb-4">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <h1 class="text-4xl font-bold text-gray-800 mb-4">ตารางห้อง</h1>
+        <p class="text-xl text-gray-600 mb-2">ตรวจสอบสถานะห้องเรียนและห้องปฏิบัติการ อาคาร 4</p>
+        <p class="text-sm text-gray-500">
+          <span class="realtime-indicator inline-block w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+          เวลาปัจจุบัน: <span id="current-time"></span> | 
+          คาบปัจจุบัน: <span id="current-period">-</span> |
+          ห้องว่าง: <span id="available-count">0</span> ห้อง | 
+          ห้องใช้งาน: <span id="occupied-count">0</span> ห้อง
+        </p>
+      </div>
+
+      <!-- Day Selector -->
+      <div class="mb-8">
+        <h2 class="text-lg font-semibold text-gray-700 text-center mb-4">เลือกวัน</h2>
+        <div class="flex flex-wrap justify-center gap-2" id="day-selector">
+          <button class="day-button" data-day="จันทร์">จันทร์</button>
+          <button class="day-button" data-day="อังคาร">อังคาร</button>
+          <button class="day-button" data-day="พุธ">พุธ</button>
+          <button class="day-button" data-day="พฤหัสบดี">พฤหัสบดี</button>
+          <button class="day-button" data-day="ศุกร์">ศุกร์</button>
+        </div>
+        <p class="text-center text-sm text-gray-500 mt-2">
+          <span class="realtime-indicator inline-block w-1 h-1 bg-blue-500 rounded-full mr-1"></span>
+          ระบบอัพเดทอัตโนมัติทุก 30 วินาที
+        </p>
+      </div>
+
+      <!-- Current Room Status -->
+      <div class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">
+          สถานะห้องปัจจุบัน - อาคาร 4 แผนกเทคโนโลยีธุรกิจดิจิทัล (<span id="selected-day">จันทร์</span>)
+        </h2>
+        <div class="space-y-8" id="room-container">
+          <!-- Room cards will be generated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Statistics -->
+      <div class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="stat-card bg-green-50 border border-green-200 rounded-lg p-6 text-center">
+          <div class="text-3xl font-bold text-green-600 mb-2" id="stat-available">0</div>
+          <div class="text-green-700 font-medium">ห้องว่าง</div>
+        </div>
+        <div class="stat-card bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+          <div class="text-3xl font-bold text-red-600 mb-2" id="stat-occupied">0</div>
+          <div class="text-red-700 font-medium">ห้องใช้งาน</div>
+        </div>
+        <div class="stat-card bg-blue-50 border border-blue-200 rounded-lg p-6 text-center">
+          <div class="text-3xl font-bold text-blue-600 mb-2">20</div>
+          <div class="text-blue-700 font-medium">ห้องทั้งหมด</div>
+        </div>
+      </div>
+
+      <!-- Time Schedule and Rules -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Class Time Schedule -->
+        <div class="bg-purple-50 border border-purple-200 rounded-lg p-6">
+          <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 mr-2 text-purple-600">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            เวลาใช้ห้องเรียน
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="space-y-3">
+              <h3 class="font-semibold text-gray-700 mb-3 text-lg border-b border-purple-200 pb-1">ช่วงเช้า</h3>
+              <div id="period-1" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 1: 07:30 - 08:30</span>
+              </div>
+              <div id="period-2" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 2: 08:30 - 09:30</span>
+              </div>
+              <div id="period-3" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 3: 09:30 - 10:30</span>
+              </div>
+              <div id="period-4" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 4: 10:30 - 11:30</span>
+              </div>
+              <div id="period-5" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 5: 11:30 - 12:30</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <h3 class="font-semibold text-gray-700 mb-3 text-lg border-b border-purple-200 pb-1">ช่วงบ่าย</h3>
+              <div id="period-6" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 6: 13:00 - 14:00</span>
+              </div>
+              <div id="period-7" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 7: 14:00 - 15:00</span>
+              </div>
+              <div id="period-8" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 8: 15:00 - 16:00</span>
+              </div>
+              <div id="period-9" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 9: 16:00 - 17:00</span>
+              </div>
+              <div id="period-10" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 10: 17:00 - 18:00</span>
+              </div>
+              <div id="period-11" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 11: 18:00 - 19:00</span>
+              </div>
+              <div id="period-12" class="flex items-center bg-white p-2 rounded-md shadow-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-purple-600 flex-shrink-0">
+                  <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                </svg>
+                <span class="text-gray-600">คาบที่ 12: 19:00 - 20:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Room Usage Rules -->
+        <div class="bg-purple-50 border border-purple-200 rounded-lg p-6">
+          <h2 class="text-2xl font-bold text-gray-800 mb-4">กฎการใช้ห้องเรียน</h2>
+          <div class="space-y-3">
+            <div class="flex items-start bg-white p-3 rounded-md shadow-sm">
+              <div class="w-2 h-2 bg-purple-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+              <span class="text-gray-600">จองห้องล่วงหน้าอย่างน้อย 1 วัน</span>
+            </div>
+            <div class="flex items-start bg-white p-3 rounded-md shadow-sm">
+              <div class="w-2 h-2 bg-purple-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+              <span class="text-gray-600">ใช้ห้องตามเวลาที่กำหนดเท่านั้น</span>
+            </div>
+            <div class="flex items-start bg-white p-3 rounded-md shadow-sm">
+              <div class="w-2 h-2 bg-purple-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+              <span class="text-gray-600">รักษาความสะอาดและอุปกรณ์</span>
+            </div>
+            <div class="flex items-start bg-white p-3 rounded-md shadow-sm">
+              <div class="w-2 h-2 bg-purple-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+              <span class="text-gray-600">ปิดไฟและแอร์หลังใช้งาน</span>
+            </div>
+            <div class="flex items-start bg-white p-3 rounded-md shadow-sm">
+              <div class="w-2 h-2 bg-purple-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+              <span class="text-gray-600">แจ้งปัญหาอุปกรณ์ทันที</span>
+            </div>
+            <div class="flex items-start bg-white p-3 rounded-md shadow-sm">
+              <div class="w-2 h-2 bg-purple-600 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+              <span class="text-gray-600">ห้ามนำอาหารและเครื่องดื่มเข้าห้องปฏิบัติการ</span>
+            </div>
+          </div>
+          <div class="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+            <p class="text-sm text-yellow-800">
+              <strong>หมายเหตุ:</strong> กรุณาปฏิบัติตามกฎระเบียบเพื่อความเป็นระเบียบและความปลอดภัยของทุกคน
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-12 mt-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">แผนกเทคโนโลยีธุรกิจดิจิทัล</h3>
+          <p class="text-gray-300 leading-relaxed">
+            พัฒนาทักษะด้านเทคโนโลยีสมัยใหม่ เตรียมความพร้อมสู่อนาคตดิจิทัล ด้วยหลักสูตรที่ทันสมัยและอาจารย์ผู้เชี่ยวชาญ
+          </p>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">เมนูหลัก</h4>
+          <ul class="space-y-2">
+            <li><a href="Class Schedule.html" class="text-gray-300 hover:text-white transition-colors">ตรางเรียน</a></li>
+            <li><a href="Room Schedule.html" class="text-gray-300 hover:text-white transition-colors">ตรางห้อง</a></li>
+            <li><a href="Club Activities.html" class="text-gray-300 hover:text-white transition-colors">กิจกรรมชมรม</a></li>
+            <li><a href="Teachers.html" class="text-gray-300 hover:text-white transition-colors">ครูบุคลากร</a></li>
+            <li><a href="Vocational Quiz.html" class="text-gray-300 hover:text-white transition-colors">แบบทดสอบวิชาชีพ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">ติดต่อเรา</h4>
+          <div class="space-y-3">
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-gray-400">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-3.94-3.94A19.79 19.79 0 0 1 2 4.18 2 2 0 0 1 4.18 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <span class="text-gray-300">02-123-4567</span>
+            </div>
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-gray-400">
+                <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <span class="text-gray-300">dbt chetupon@chetupon.ac.th</span>
+            </div>
+            <div class="flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-3 text-gray-400">
+                <path d="M12 12.7a1 1 0 1 0 0-1.4A1 1 0 0 0 12 12.7Z"/><path d="M19.4 15C17.2 22.4 12 22.4 12 22.4s-5.2 0-7.4-7.4c-2.2-7.4 4.6-14.2 12-14.2 7.4 0 14.2 6.8 12 14.2Z"/>
+              </svg>
+              <span class="text-gray-300">แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-8 pt-8 text-center">
+        <p class="text-gray-300">© 2025 แผนกวิชาเทคโนโลยีธุรกิจดิจิทัล. สงวนลิขสิทธิ์.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Time periods definition - ใช้เวลาต่อเนื่องกันใน JavaScript
+    const timePeriods = [
+      { period: 1, start: '07:30', end: '08:30' },
+      { period: 2, start: '08:30', end: '09:30' },
+      { period: 3, start: '09:30', end: '10:30' },
+      { period: 4, start: '10:30', end: '11:30' },
+      { period: 5, start: '11:30', end: '12:30' },
+      { period: 6, start: '12:30', end: '13:30' },
+      { period: 7, start: '13:30', end: '14:30' },
+      { period: 8, start: '14:30', end: '15:30' },
+      { period: 9, start: '15:30', end: '16:30' },
+      { period: 10, start: '16:30', end: '17:30' },
+      { period: 11, start: '17:30', end: '18:30' },
+      { period: 12, start: '18:30', end: '19:30' }
+    ];
+
+    // Room schedule templates for each day
+    const roomScheduleTemplates = {
+      จันทร์: {
+        "411": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู"  },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "412": [
+          { period: 1, subject: "ห้องพัสดุ" },
+          { period: 2, subject: "ห้องพัสดุ" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพัสดุ" },
+          { period: 5, subject: "ห้องพัสดุ" },
+          { period: 6, subject: "ห้องพัสดุ" },
+          { period: 7, subject: "ห้องพัสดุ" },
+          { period: 8, subject: "ห้องพัสดุ" },
+          { period: 9, subject: "ห้องพัสดุ" },
+          { period: 10, subject: "ห้องพัสดุ" },
+          { period: 11, subject: "ห้องพัสดุ" },
+          { period: 12, subject: "ห้องพัสดุ" }
+        ],
+        "413": [
+          { period: 1, subject: "DBT.1.4 ขลุ่ยเรคอร์เดอร์" },
+          { period: 2, subject: "DBT.1.3 ขลุ่ยเรคอร์เดอร์" },
+          { period: 3, subject: "DBT.1.3 ขลุ่ยเรคอร์เดอร์" },
+          { period: 4, subject: null },
+          { period: 5, subject: "DBT.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 6, subject: "DBT.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 7, subject: "กร.1.1 " },
+          { period: 8, subject: "กร.1.1 " },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "414": [
+          { period: 1, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 2, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 3, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 4, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 5, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 6, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 7, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 8, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 9, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 10, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 11, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" },
+          { period: 12, subject: "ห้องชมรมดนตรีไทยและนาฎศิลป์" }
+        ],
+        "415": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "421": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.2.2 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 3, subject: "DBT.2.2 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 4, subject: null },
+          { period: 5, subject: "DBT.1.4 การใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 6, subject: "DBT.1.4 การใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 7, subject: "คพ.3.2 การสร้างเว็บไซต์" },
+          { period: 8, subject: "คพ.3.2 การสร้างเว็บไซต์" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "422": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.2.4 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 3, subject: "DBT.2.4 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 4, subject: "DBT.2.2 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 5, subject: "DBT.2.2 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 6, subject: "DBT.1.2 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 7, subject: "DBTech.1.3 กฏหมายธุรกิจดิจิทัลและพาณิชอิเล็กทรอนิกส์" },
+          { period: 8, subject: "คพ.3.4 การสร้างเว็ยไซต์" },
+          { period: 9, subject: "คพ.3.4 การสร้างเว็ยไซต์" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "423": [
+          { period: 1, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 2, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 3, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 4, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 5, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 6, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 7, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 8, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 9, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 10, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 11, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 12, subject: "ห้องสำนักงานแผนกวิชา" }
+        ],
+        "424": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: "DBTech.2.1 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 4, subject: "DBTech.2.1 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.2.2 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 8, subject: "DBTech.2.2 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 9, subject: "กฟ.1.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 10, subject: "กฟ.1.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "425": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "431": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: "DBT.2.3 โปรแกรมฐานข้อมูล" },
+          { period: 4, subject: "DBT.2.3 โปรแกรมฐานข้อมูล" },
+          { period: 5, subject: "คพ.3.2 เครือข่ายคอมพิวเตอร์เบื้อต้น" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.2.1 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 8, subject: "DBT.2.1 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 9, subject: "คพ.3.2 โครงงาน" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "432": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.1.2 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 3, subject: "DBTech.1.2 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 4, subject: "DBTech.1.1 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 5, subject: "DBTech.1.1 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.2.1 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 8, subject: "DBTech.2.1 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "433": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "434": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.1.4 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 3, subject: "DBT.1.4 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 4, subject: "DBTech.2.1 การวิเคราะห์ข้อมูล" },
+          { period: 5, subject: "DBTech.2.1 การวิเคราะห์ข้อมูล" },
+          { period: 6, subject: "คพ.3.4 โปรแกรมฐานข้อมูล" },
+          { period: 7, subject: "คพ.3.4 โปรแกรมฐานข้อมูล" },
+          { period: 8, subject: "DBT.2.4 โปรแกรมฐานข้อมูล" },
+          { period: 9, subject: "DBT.2.4 โปรแกรมฐานข้อมูล" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "435": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "441": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "442": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.2.1 วิเคราะห์และออกแบบเชิงวัตถุ" },
+          { period: 3, subject: "DBTech.2.1 วิเคราะห์และออกแบบเชิงวัตถุ" },
+          { period: 4, subject: "กด.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 5, subject: "กด.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.1.3 ธุรกิจดิจิทัล" },
+          { period: 8, subject: "DBTech.1.3 ธุรกิจดิจิทัล" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "443": [
+          { period: 1, subject: null },
+          { period: 2, subject: "กฟ.2.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 3, subject: "กฟ.2.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลเพื่อสร้างอาชีพ" },
+          { period: 4, subject: "DBTech.2.2 การทดสอบซอฟต์แวร์" },
+          { period: 5, subject: "DBTech.2.2 การทดสอบซอฟต์แวร์" },
+          { period: 6, subject: "DBT.2.4 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 7, subject: "DBT.2.4 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 8, subject: null },
+          { period: 9, subject: "DBT.2.4 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "444": [
+          { period: 1, subject: "DBT.1.2การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 2, subject: "DBT.1.2 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 3, subject: "กท.3.1,กร.3.3 คอมพิวเตอร์สารสนเทศเพื่ออาชีพ" },
+          { period: 4, subject: "กท.3.1,กร.3.3 คอมพิวเตอร์สารสนเทศเพื่ออาชีพ" },
+          { period: 5, subject: "ลข.1.1,ธค.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 6, subject: "ลข.1.1,ธค.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 7, subject: "DBT.2.3 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 8, subject: "DBT.2.3 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "445": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ]
+      },
+      อังคาร: {
+        "411": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "412": [
+          { period: 1, subject: "ห้องพัสดุ" },
+          { period: 2, subject: "ห้องพัสดุ" },
+          { period: 3, subject: "ห้องพัสดุ" },
+          { period: 4, subject: "ห้องพัสดุ" },
+          { period: 5, subject: "ห้องพัสดุ" },
+          { period: 6, subject: "ห้องพัสดุ" },
+          { period: 7, subject: "ห้องพัสดุ" },
+          { period: 8, subject: "ห้องพัสดุ" },
+          { period: 9, subject: "ห้องพัสดุ" },
+          { period: 10, subject: "ห้องพัสดุ" },
+          { period: 11, subject: "ห้องพัสดุ" },
+          { period: 12, subject: "ห้องพัสดุ" }
+        ],
+        "413": [
+          { period: 1, subject: "DBT.1.4 ขลุ่ยเรคอร์เดอร์" },
+          { period: 2, subject: null },
+          { period: 3, subject: "บช.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "บช.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 8, subject: "บช.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "414": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "415": [
+          { period: 1, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 2, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 3, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 4, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 5, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 6, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 7, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 8, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 9, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 10, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 11, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 12, subject: "ห้องชมรมดนตรีสากล" }
+        ],
+        "421": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.2.1 โปรแกรมฐานข้อมูล" },
+          { period: 3, subject: "DBT.2.1 โปรแกรมฐานข้อมูล" },
+          { period: 4, subject: "DBT.2.3 โปรแกรมฐานข้อมูล" },
+          { period: 5, subject: "DBT.2.3 โปรแกรมฐานข้อมูล" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 8, subject: "DBT.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 9, subject: "คพ.3.4 การสร้างเว็บไซต์" },
+          { period: 10, subject: "คพ.3.4 การสร้างเว็บไซต์" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "422": [
+          { period: 1, subject: "DBT.1.2 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 2, subject: "DBT.1.2 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 3, subject: "DBT.1.3 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 4, subject: "DBT.2.4 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.1.2 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 8, subject: "DBTech.1.2 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 9, subject: "DBTech.2.1 ยังอ่านวิชาไม่ออก" },
+          { period: 10, subject: "DBTech.2.1 ยังอ่านวิชาไม่ออก" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "423": [
+          { period: 1, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 2, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 3, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 4, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 5, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 6, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 7, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 8, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 9, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 10, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 11, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 12, subject: "ห้องสำนักงานแผนกวิชา" }
+        ],
+        "424": [
+          { period: 1, subject: null },
+          { period: 2, subject:  "DBT.2.4 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 3, subject:  "DBT.2.4 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 4, subject:  "DBT.2.2 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 5, subject:  "DBT.2.2 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 6, subject: null },
+          { period: 7, subject:  "DBTech.1.1 ธุรกิจดิจิทัล" },
+          { period: 8, subject:  "DBTech.1.1 ธุรกิจดิจิทัล" },
+          { period: 9, subject:  "DBTech.2.2 วิเคราะห์และออกแบบระบบเชิงวัตถุ" },
+          { period: 10, subject: "DBTech.2.2 วิเคราะห์และออกแบบระบบเชิงวัตถุ" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "425": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "431": [
+          { period: 1, subject: null },
+          { period: 2, subject: "คพ.3.2 โครงงาน" },
+          { period: 3, subject: "คพ.3.2 โครงงาน" },
+          { period: 4, subject: "คพ.3.4 การพัฒนาโปรแกรมบนอุปกรณ์พกพาเบื้องต้น" },
+          { period: 5, subject: "คพ.3.4 การพัฒนาโปรแกรมบนอุปกรณ์พกพาเบื้องต้น" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.1.3 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 8, subject: "DBT.1.3 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 9, subject: "DBTech.1.1 เครือข่ายคอมพิวเตอร์และความปลอดภัย" },
+          { period: 10, subject: "DBTech.1.1 เครือข่ายคอมพิวเตอร์และความปลอดภัย" },
+          { period: 11, subject: "กฟ.2.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 12, subject: "กฟ.2.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" }
+        ],
+        "432": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.2.2 การทดสอบซอฟต์แวร์" },
+          { period: 3, subject: "DBTech.2.2 การทดสอบซอฟต์แวร์" },
+          { period: 4, subject: "DBTech.1.2 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 5, subject: "DBTech.1.2 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.2.2 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 8, subject: "DBTech.2.2 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 9, subject: "DBTech.1.3 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 10, subject: "DBTech.1.3 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "433": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "434": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.1.2 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 3, subject: "DBTech.1.2 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 4, subject: null },
+          { period: 5, subject: "DBT.1.2 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 6, subject: "DBT.1.2 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 7, subject: "DBT.2.3 การเขียนโปรแกรมภาษาคออมพิวเตอร์" },
+          { period: 8, subject: "DBT.2.3 การเขียนโปรแกรมภาษาคออมพิวเตอร์" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "435": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "441": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "442": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.2.3 โปรแกรมฐานข้อมูล" },
+          { period: 3, subject: "DBT.2.3 โปรแกรมฐานข้อมูล" },
+          { period: 4, subject: "กด.1.2,กด.1.3(ทวิภาคี) การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 5, subject: "กด.1.2,กด.1.3(ทวิภาคี) การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 6, subject: null },
+          { period: 7, subject: "คพ.3.2 โปรแกรมฐานข้อมูล" },
+          { period: 8, subject: "คพ.3.2 โปรแกรมฐานข้อมูล" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "443": [
+          { period: 1, subject: "DBT.1.3 การใช้เทคโนโลยีดิจิทัลเพื่อาชีพ" },
+          { period: 2, subject: "DBT.1.3 การใช้เทคโนโลยีดิจิทัลเพื่อาชีพ" },
+          { period: 3, subject: null },
+          { period: 4, subject: "DBT.2.1 วิเคราะห์ความต้องการธุรกิจ" },
+          { period: 5, subject: "DBT.2.1 วิเคราะห์ความต้องการธุรกิจ" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.2.1 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 8, subject: "DBT.2.1 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 9, subject: "DBT.2.2 พื่้นฐานธุรกิจดิจิทัล" },
+          { period: 10, subject: "DBT.2.2 พื่้นฐานธุรกิจดิจิทัล" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "444": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.1.4 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 3, subject: "DBT.1.4 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 4, subject: null },
+          { period: 5, subject: "DBT.1.1 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 6, subject: "DBT.1.1 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 7, subject: "DBT.2.4 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 8, subject: "DBT.2.4 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "445": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ]
+      },
+      พุธ: {
+        "411": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "412": [
+          { period: 1, subject: "ห้องพัสดุ" },
+          { period: 2, subject: "ห้องพัสดุ" },
+          { period: 3, subject: "ห้องพัสดุ" },
+          { period: 4, subject: "ห้องพัสดุ" },
+          { period: 5, subject: "ห้องพัสดุ" },
+          { period: 6, subject: "ห้องพัสดุ" },
+          { period: 7, subject: "ห้องพัสดุ" },
+          { period: 8, subject: "ห้องพัสดุ" },
+          { period: 9, subject: "ห้องพัสดุ" },
+          { period: 10, subject: "ห้องพัสดุ" },
+          { period: 11, subject: "ห้องพัสดุ" },
+          { period: 12, subject: "ห้องพัสดุ" }
+        ],
+        "413": [
+          { period: 1, subject: "DBT.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 2, subject: "DBT.1.4 ขลุ่ยเรคอร์เดอร์" },
+          { period: 3, subject: "DBT.1.4 ขลุ่ยเรคอร์เดอร์" },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "บช.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 8, subject: null },
+          { period: 9, subject: "DBT.1.3 ขลุ่ยเรคอร์เดอร์" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "414": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "415": [
+          { period: 1, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 2, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 3, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 4, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 5, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 6, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 7, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 8, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 9, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 10, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 11, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 12, subject: "ห้องชมรมดนตรีสากล" }
+        ],
+        "421": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 3, subject: "DBT.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 4, subject: "DBTech.1.1 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 5, subject: "DBTech.1.1 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 6, subject: null },
+          { period: 7, subject: "กฟ.1.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 8, subject: "กฟ.1.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 9, subject: "กฟ.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 10, subject: "กฟ.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "422": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: "DBT.2.3 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 4, subject: "DBT.1.3 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 5, subject: "DBT.1.3 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 6, subject: "คพ.3.4 เครือข่ายคอมพิวเตอร์เบื้อต้น" },
+          { period: 7, subject: "คพ.3.4 เครือข่ายคอมพิวเตอร์เบื้อต้น" },
+          { period: 8, subject: null },
+          { period: 9, subject: "คพ.3.2 โครงงาน" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "423": [
+          { period: 1, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 2, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 3, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 4, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 5, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 6, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 7, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 8, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 9, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 10, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 11, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 12, subject: "ห้องสำนักงานแผนกวิชา" }
+        ],
+        "424": [
+          { period: 1, subject: "DBT.2.3 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 2, subject: "DBT.2.3 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 3, subject: null },
+          { period: 4, subject: "คพ.3.2 เครือข่ายคอมพิวเตอร์เบื้องต้น" },
+          { period: 5, subject: "DBT.2.1 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 6, subject: "DBT.2.1 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 7, subject: "คพ.3.2 การพัฒนาโปรแกรมบนอุปกรณ์พกพาเบื้องต้น" },
+          { period: 8, subject: "คพ.3.2 การพัฒนาโปรแกรมบนอุปกรณ์พกพาเบื้องต้น" },
+          { period: 9, subject: "DBTech.1.2 ธุรกิจดิจิทัล" },
+          { period: 10, subject: "DBTech.1.2 ธุรกิจดิจิทัล" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "425": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "431": [
+          { period: 1, subject: "DBT.2.1 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 2, subject: "DBT.2.1 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 3, subject: "DBTech.1.2 เครือข่ายคอมพิวเตอร์และความปลอดภัย" },
+          { period: 4, subject: "DBTech.1.2 เครือข่ายคอมพิวเตอร์และความปลอดภัย" },
+          { period: 5, subject: null },
+          { period: 6, subject: "DBT.2.2 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 7, subject: "DBT.2.2 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 8, subject: "คพ.3.4 โครงงาน" },
+          { period: 9, subject: "คพ.3.4 โครงงาน" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "432": [
+          { period: 1, subject: null },
+          { period: 2, subject:  "DBTech.1.3 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 3, subject:  "DBTech.1.3 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 4, subject:  "DBTech.2.1 การวิเคราะห์ข้อมูล" },
+          { period: 5, subject:  "DBTech.2.1 การวิเคราะห์ข้อมูล" },
+          { period: 6, subject: null },
+          { period: 7, subject:  "DBTech.1.1 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 8, subject:  "DBTech.1.1 การพัฒนาระบบพาณิชย์อิเล็กทรอนิกส์" },
+          { period: 9, subject:  "DBTech.2.1 การทดสอบซอฟต์แวร์" },
+          { period: 10, subject:  "DBTech.2.1 การทดสอบซอฟต์แวร์" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "433": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "434": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.1.2 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 3, subject: "DBT.1.2 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 4, subject: null },
+          { period: 5, subject: "DBT.2.3 โปรแกรมกราฟิกเพื่องสร้างสื่อดิจิทัล" },
+          { period: 6, subject: "DBT.2.3 โปรแกรมกราฟิกเพื่องสร้างสื่อดิจิทัล" },
+          { period: 7, subject: "DBT.1.1 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 8, subject: "DBT.1.1 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "435": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "441": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "442": [
+          { period: 1, subject: null },
+          { period: 2, subject: "ลข.1.1,ธค.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 3, subject: "ลข.1.1,ธค.1.1 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 4, subject: "DBTech.2.2 วิเคราะห์และออกแบบระบบเชิงวัตถุ" },
+          { period: 5, subject: "DBTech.2.2 วิเคราะห์และออกแบบระบบเชิงวัตถุ" },
+          { period: 6, subject: "DBT.2.4 โปรแกรมฐานข้อมูล" },
+          { period: 7, subject: "DBT.2.4 โปรแกรมฐานข้อมูล" },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "443": [
+          { period: 1, subject: "DBT.2.2 โปรแกรมฐานข้อมูล" },
+          { period: 2, subject: "DBT.2.2 โปรแกรมฐานข้อมูล" },
+          { period: 3, subject: "DBT.2.4 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 4, subject: "DBT.2.4 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 5, subject: null },
+          { period: 6, subject: "กร.3.1(EP) คอมพิวเตอร์และสารสนเทศเพื่องานอาชีพ" },
+          { period: 7, subject: "กร.3.1(EP) คอมพิวเตอร์และสารสนเทศเพื่องานอาชีพ" },
+          { period: 8, subject: "DBT.1.2 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 9, subject: "DBT.1.2 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "444": [
+          { period: 1, subject: null },
+          { period: 2, subject: "กฟ.2.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในงานอาชีพ" },
+          { period: 3, subject: "กฟ.2.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในงานอาชีพ" },
+          { period: 4, subject: "กฟ.2.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลในงานอาชีพ" },
+          { period: 5, subject: "กฟ.2.2 การประยุกต์ใช้เทคโนโลยีดิจิทัลในงานอาชีพ" },
+          { period: 6, subject: null },
+          { period: 7, subject: "ภษ.1.1(อังกฤษ),ภษ.1.2(อังกฤษ) การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 8, subject: "ภษ.1.1(อังกฤษ),ภษ.1.2(อังกฤษ) การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 9, subject: "บช.1.2 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 10, subject: "บช.1.2 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "445": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ]
+      },
+      พฤหัสบดี: {
+        "411": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "412": [
+          { period: 1, subject: "ห้องพัสดุ" },
+          { period: 2, subject: "ห้องพัสดุ" },
+          { period: 3, subject: "ห้องพัสดุ" },
+          { period: 4, subject: "ห้องพัสดุ" },
+          { period: 5, subject: "ห้องพัสดุ" },
+          { period: 6, subject: "ห้องพัสดุ" },
+          { period: 7, subject: "ห้องพัสดุ" },
+          { period: 8, subject: "ห้องพัสดุ" },
+          { period: 9, subject: "ห้องพัสดุ" },
+          { period: 10, subject: "ห้องพัสดุ" },
+          { period: 11, subject: "ห้องพัสดุ" },
+          { period: 12, subject: "ห้องพัสดุ" }
+        ],
+        "413": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 8, subject: "DBT.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 9, subject: "DBT.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "414": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "415": [
+          { period: 1, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 2, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 3, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 4, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 5, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 6, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 7, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 8, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 9, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 10, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 11, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 12, subject: "ห้องชมรมดนตรีสากล" }
+        ],
+        "421": [
+          { period: 1, subject: null },
+          { period: 2, subject: "คพ.3.4 โปรแกรมฐานข้อมูล" },
+          { period: 3, subject: "คพ.3.4 โปรแกรมฐานข้อมูล" },
+          { period: 4, subject: "คพ.3.2 โปรแกรมฐานข้อมูล" },
+          { period: 5, subject: "คพ.3.2 โปรแกรมฐานข้อมูล" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.2.2 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "422": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: "DBT.1.4 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 4, subject: "DBT.1.4 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 5, subject: "DBT.1.1 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.1.1 เครือข่ายคอมพิวเตอร์และความปลอดภัย" },
+          { period: 8, subject: "DBTech.1.1 เครือข่ายคอมพิวเตอร์และความปลอดภัย" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "423": [
+          { period: 1, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 2, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 3, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 4, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 5, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 6, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 7, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 8, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 9, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 10, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 11, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 12, subject: "ห้องสำนักงานแผนกวิชา" }
+        ],
+        "424": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.2.1 การทดสอบซอฟต์แวร์" },
+          { period: 3, subject: "DBTech.2.1 การทดสอบซอฟต์แวร์" },
+          { period: 4, subject: "DBT.2.4 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 5, subject: "DBT.2.4 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.2.1 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 8, subject: "DBT.2.1 การเขียนโปรแกรมภาษาคอมพิวเตอร์" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "425": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "431": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.2.3 คอมพิวเตอร์และการบำรุงรักษา"  },
+          { period: 3, subject: "DBT.2.3 คอมพิวเตอร์และการบำรุงรักษา"  },
+          { period: 4, subject: "DBT.1.2 ระบบปฏิบัติการคอมพิวเตอร์"  },
+          { period: 5, subject: "DBT.1.2 ระบบปฏิบัติการคอมพิวเตอร์"  },
+          { period: 6, subject: null },
+          { period: 7, subject: "คพ.3.4 การสร้างเว็บไซต์"  },
+          { period: 8, subject: "คพ.3.4 การสร้างเว็บไซต์"  },
+          { period: 9, subject: "DBT.1.4 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ"  },
+          { period: 10, subject: "DBT.1.4 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ"  },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "432": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.1.2 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 3, subject: "DBTech.1.2 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 4, subject: "DBTech.1.3 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 5, subject: "DBTech.1.3 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.1.3 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 8, subject: "DBTech.1.3 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "433": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "434": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.2.4 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 3, subject: "DBT.2.4 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 4, subject: "DBT.2.1 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 5, subject: "DBT.2.1 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.1.3 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 8, subject: "DBT.1.3 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 9, subject: "DBT.1.1 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 10, subject: "DBT.1.1 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "435": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "441": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "442": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.1.1 ธุรกิจดิจิทัล" },
+          { period: 3, subject: "DBTech..1.1 ธุรกิจดิจิทัล" },
+          { period: 4, subject: null },
+          { period: 5, subject: "DBT.2.3 พื่นฐานธุรกิจดิจิทัล" },
+          { period: 6, subject: null },
+          { period: 7, subject: "กฟ.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 8, subject: "กฟ.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "443": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: "DBT.2.2 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 4, subject: "DBT.2.2 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 5, subject: "กด.1.2,กด.1.3(ทวิภาคี) การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 6, subject: "กด.1.2,กด.1.3(ทวิภาคี) การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 7, subject: "DBT.1.1 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 8, subject: "DBT.1.1 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "444": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.1.3 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 3, subject: "DBT.1.3 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 4, subject: "ภษ.1.1(อังกฤษ),ภษ.1.2(อังกฤษ) การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 5, subject: "ภษ.1.1(อังกฤษ),ภษ.1.2(อังกฤษ) การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 6, subject: null },
+          { period: 7, subject: "กท.3.1,กร.3.3 คอมพิวเตอร์และสารสนเทศเพื่องานอาชีพ" },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "445": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ]
+      },
+      ศุกร์: {
+        "411": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "412": [
+          { period: 1, subject: "ห้องพัสดุ" },
+          { period: 2, subject: "ห้องพัสดุ" },
+          { period: 3, subject: "ห้องพัสดุ" },
+          { period: 4, subject: "ห้องพัสดุ" },
+          { period: 5, subject: "ห้องพัสดุ" },
+          { period: 6, subject: "ห้องพัสดุ" },
+          { period: 7, subject: "ห้องพัสดุ" },
+          { period: 8, subject: "ห้องพัสดุ" },
+          { period: 9, subject: "ห้องพัสดุ" },
+          { period: 10, subject: "ห้องพัสดุ" },
+          { period: 11, subject: "ห้องพัสดุ" },
+          { period: 12, subject: "ห้องพัสดุ" }
+        ],
+        "413": [
+          { period: 1, subject: null },
+          { period: 2, subject: "บช.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 3, subject: "บช.1.2 ขลุ่ยเรคอร์เดอร์" },
+          { period: 4, subject: "DBT.1.3 ขลุ่ยเรคอร์เดอร์" },
+          { period: 5, subject: " HOME ROOM " },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 8, subject: "DBT.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 9, subject: "บช.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 10, subject: "บช.1.1 ขลุ่ยเรคอร์เดอร์" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "414": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "415": [
+          { period: 1, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 2, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 3, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 4, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 5, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 6, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 7, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 8, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 9, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 10, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 11, subject: "ห้องชมรมดนตรีสากล" },
+          { period: 12, subject: "ห้องชมรมดนตรีสากล" }
+        ],
+        "421": [
+          { period: 1, subject: "DBTech.2.2 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 2, subject: "DBTech.2.2 การเขียนโปรแกรมเชิงวัตถุ" },
+          { period: 3, subject: "DBT.2.2 โปรแกรมฐานข้อมูล" },
+          { period: 4, subject: "DBT.2.2 โปรแกรมฐานข้อมูล" },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.2.2 โปรแกรมฐานข้อมูล" },
+          { period: 8, subject: "DBT.2.2 โปรแกรมฐานข้อมูล" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "422": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.1.1 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 3, subject: "DBT.1.1 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 4, subject: "DBTech.1.1 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 5, subject: null },
+          { period: 6, subject: "DBTech.2.1 กฏหมายในงานอาชีพธุรกิจดิจิทัลและพาณิชอิเล็กทรอนิกส์" },
+          { period: 7, subject: "DBTech.1.1 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 8, subject: "DBTech.1.1 หลักการคิดเชิงออกแบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 9, subject: "DBT.1.4 คณิตศาสตร์คอมพิวเตอร์" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "423": [
+          { period: 1, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 2, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 3, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 4, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 5, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 6, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 7, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 8, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 9, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 10, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 11, subject: "ห้องสำนักงานแผนกวิชา" },
+          { period: 12, subject: "ห้องสำนักงานแผนกวิชา" }
+        ],
+        "424": [
+          { period: 1, subject: "DBTech.2.1 วิเคราะห์และออกแบบระบบเชิงวัตถุ" },
+          { period: 2, subject: "DBTech.2.1 วิเคราะห์และออกแบบระบบเชิงวัตถุ" },
+          { period: 3, subject: "DBT.2.4 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 4, subject: "DBT.2.4 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 5, subject: null },
+          { period: 6, subject: "DBTech.1.3 ธุรกิจดิจิทัล" },
+          { period: 7, subject: "DBTech.1.3 ธุรกิจดิจิทัล" },
+          { period: 8, subject: "DBT.2.3 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 9, subject: "DBT.2.3 โปรแกรมกราฟิกเพื่อสร้างสื่อดิจิทัล" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "425": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "431": [
+          { period: 1, subject: "คพ.3.2 เครือข่ายคอมพิวเตอร์เบื้องต้น" },
+          { period: 2, subject: "คพ.3.2 เครือข่ายคอมพิวเตอร์เบื้องต้น" },
+          { period: 3, subject: "คพ.3.4 โครงงาน" },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: "คพ.3.4 เครือข่ายคอมพิวเตอร์เบื้องต้น" },
+          { period: 7, subject: "คพ.3.4 เครือข่ายคอมพิวเตอร์เบื้องต้น" },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "432": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBTech.2.2 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 3, subject: "DBTech.2.2 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBTech.2.1 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 8, subject: "DBTech.2.1 การพาณิชย์บนสื่อสังคมออนไลน์" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "433": [
+          { period: 1, subject: "ห้องพักครู" },
+          { period: 2, subject: "ห้องพักครู" },
+          { period: 3, subject: "ห้องพักครู" },
+          { period: 4, subject: "ห้องพักครู" },
+          { period: 5, subject: "ห้องพักครู" },
+          { period: 6, subject: "ห้องพักครู" },
+          { period: 7, subject: "ห้องพักครู" },
+          { period: 8, subject: "ห้องพักครู" },
+          { period: 9, subject: "ห้องพักครู" },
+          { period: 10, subject: "ห้องพักครู" },
+          { period: 11, subject: "ห้องพักครู" },
+          { period: 12, subject: "ห้องพักครู" }
+        ],
+        "434": [
+          { period: 1, subject: null },
+          { period: 2, subject: "DBT.1.3 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 3, subject: "DBT.1.3 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.1.4 องค์ประกอบศิลป์สำหรับงานกราฟิก" },
+          { period: 8, subject: "DBT.1.4 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 9, subject: "DBT.2.2 พื้นฐานธุรกิจดิจิทัล" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "435": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "441": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "442": [
+          { period: 1, subject: "DBTech.2.2 หลักการคิดเชิงออกบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 2, subject: "DBTech.2.2 หลักการคิดเชิงออกบบและนวัตกรรมธุรกิจดิจิทัล" },
+          { period: 3, subject: "กด.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 4, subject: "กด.1.1 การประยุกต์ใช้เทคโนโลยีดิจิทัลในอาชีพ" },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: "DBT.2.4 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 8, subject: "DBT.2.2 วิเคราะห์ความต้องการทางธุรกิจ" },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "443": [
+          { period: 1, subject: "คพ.3.4 การพัฒนาโปรแกรมบนอุปกรณ์พกพาเบื้องต้น" },
+          { period: 2, subject: "คพ.3.4 การพัฒนาโปรแกรมบนอุปกรณ์พกพาเบื้องต้น" },
+          { period: 3, subject: "DBT.1.2 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 4, subject: "DBT.1.2 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 5, subject: null },
+          { period: 6, subject: "คพ.3.2 การสร้างเว็บไซต์" },
+          { period: 7, subject: "คพ.3.2 การสร้างเว็บไซต์" },
+          { period: 8, subject: "DBTech.1.2 ธุรกิจดิจิทัล" },
+          { period: 9, subject: "DBTech.1.2 ธุรกิจดิจิทัล" },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "444": [
+          { period: 1, subject: "DBT.1.4 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 2, subject: "DBT.1.4 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 3, subject: "DBT.2.3 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 4, subject: "DBT.2.3 คอมพิวเตอร์และการบำรุงรักษา" },
+          { period: 5, subject: null },
+          { period: 6, subject: "กร(EP).3.1 คอมพิวเตอร์และสารสนเทศเพื่ออาชีพ" },
+          { period: 7, subject: "กร(EP).3.1 คอมพิวเตอร์และสารสนเทศเพื่ออาชีพ" },
+          { period: 8, subject: "DBT.1.3 ระบบปฏิบัติการคอมพิวเตอร์" },
+          { period: 9, subject: "บช.1.2 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 10, subject: "บช.1.2 การใช้เทคโนโลยีดิจิทัลเพื่ออาชีพ" },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ],
+        "445": [
+          { period: 1, subject: null },
+          { period: 2, subject: null },
+          { period: 3, subject: null },
+          { period: 4, subject: null },
+          { period: 5, subject: null },
+          { period: 6, subject: null },
+          { period: 7, subject: null },
+          { period: 8, subject: null },
+          { period: 9, subject: null },
+          { period: 10, subject: null },
+          { period: 11, subject: null },
+          { period: 12, subject: null }
+        ]
+      }
+    };
+
+    // ปรับปรุง floors array ให้เอาชั้น 5 ออก
+    const floors = [
+      { name: "อาคาร 4 ชั้น 1 (ห้อง 411-415)", rooms: ["411", "412", "413", "414", "415"] },
+      { name: "อาคาร 4 ชั้น 2 (ห้อง 421-425)", rooms: ["421", "422", "423", "424", "425"] },
+      { name: "อาคาร 4 ชั้น 3 (ห้อง 431-435)", rooms: ["431", "432", "433", "434", "435"] },
+      { name: "อาคาร 4 ชั้น 4 (ห้อง 441-445)", rooms: ["441", "442", "443", "444", "445"] }
+    ];
+
+    const dayNames = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+    let currentDay = '';
+    let manualDaySelection = false;
+
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      updateCurrentTime();
+      setInterval(updateCurrentTime, 1000);
+      setInterval(updateRealTimeSchedule, 30000); // อัพเดททุก 30 วินาที
+      updateRealTimeSchedule();
+      setupEventListeners();
+    });
+
+    // Update current time and day
+    function updateCurrentTime() {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString('th-TH', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      document.getElementById('current-time').textContent = timeString;
+
+      // อัพเดทวันปัจจุบันถ้าไม่ได้เลือกด้วยตนเอง
+      if (!manualDaySelection) {
+        const todayIndex = now.getDay();
+        const todayName = dayNames[todayIndex];
+        if (currentDay !== todayName) {
+          currentDay = todayName;
+          updateDaySelector();
+          document.getElementById('selected-day').textContent = currentDay;
+        }
+      }
+
+      // อัพเดทคาบปัจจุบัน
+      updateCurrentPeriod();
+    }
+
+    // Update current period
+    function updateCurrentPeriod() {
+      const now = new Date();
+      const currentTime = now.getHours() * 60 + now.getMinutes();
+      let currentPeriodText = "นอกเวลาเรียน";
+      let currentPeriodNumber = 0;
+
+      // ล้างไฮไลท์คาบก่อนหน้า
+      for (let i = 1; i <= 12; i++) {
+        const periodElement = document.getElementById(`period-${i}`);
+        if (periodElement) {
+          periodElement.classList.remove('current-period');
+        }
+      }
+
+      timePeriods.forEach(period => {
+        const [startHour, startMin] = period.start.split(':').map(Number);
+        const [endHour, endMin] = period.end.split(':').map(Number);
+        const startTime = startHour * 60 + startMin;
+        const endTime = endHour * 60 + endMin;
+
+        if (currentTime >= startTime && currentTime < endTime) {
+          currentPeriodText = `คาบที่ ${period.period}`;
+          currentPeriodNumber = period.period;
+          
+          // ไฮไลท์คาบปัจจุบัน
+          const periodElement = document.getElementById(`period-${period.period}`);
+          if (periodElement) {
+            periodElement.classList.add('current-period');
+          }
+        }
+      });
+
+      document.getElementById('current-period').textContent = currentPeriodText;
+      return currentPeriodNumber;
+    }
+
+    // Update day selector buttons
+    function updateDaySelector() {
+      const dayButtons = document.querySelectorAll('.day-button');
+      dayButtons.forEach(button => {
+        button.classList.remove('active');
+        if (button.getAttribute('data-day') === currentDay) {
+          button.classList.add('active');
+        }
+      });
+    }
+
+    // Setup event listeners
+    function setupEventListeners() {
+      // Mobile menu toggle
+      const mobileMenuButton = document.getElementById('mobile-menu-button');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      mobileMenuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when clicking on links
+      const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+      mobileMenuLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          mobileMenu.classList.add('hidden');
+          menuIcon.classList.remove('hidden');
+          closeIcon.classList.add('hidden');
+        });
+      });
+
+      // Day selector buttons
+      const dayButtons = document.querySelectorAll('.day-button');
+      dayButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          dayButtons.forEach(btn => btn.classList.remove('active'));
+          // Add active class to clicked button
+          this.classList.add('active');
+          // Update current day
+          currentDay = this.getAttribute('data-day');
+          manualDaySelection = true;
+          // Update selected day display
+          document.getElementById('selected-day').textContent = currentDay;
+          // Re-render room schedule
+          updateRealTimeSchedule();
+          
+          // รีเซ็ตการเลือกอัตโนมัติหลังจาก 1 นาที
+          setTimeout(() => {
+            manualDaySelection = false;
+          }, 60000);
+        });
+      });
+    }
+
+    // Update real-time schedule
+    function updateRealTimeSchedule() {
+      if (!currentDay) {
+        const now = new Date();
+        currentDay = dayNames[now.getDay()];
+        updateDaySelector();
+        document.getElementById('selected-day').textContent = currentDay;
+      }
+
+      const currentPeriod = updateCurrentPeriod();
+      renderRoomSchedule(currentPeriod);
+    }
+
+    // Get room status based on current time and period
+    function getRoomStatus(roomNumber, currentPeriod) {
+      const daySchedule = roomScheduleTemplates[currentDay];
+      if (!daySchedule || !daySchedule[roomNumber]) {
+        return { status: 'available', nextPeriod: 'ไม่มีข้อมูล', subject: null };
+      }
+
+      const roomSchedule = daySchedule[roomNumber];
+      
+      // ถ้าเป็นวันเสาร์หรืออาทิตย์
+      if (currentDay === 'เสาร์' || currentDay === 'อาทิตย์') {
+        return { status: 'available', nextPeriod: 'ปิด', subject: null };
+      }
+
+      // ถ้าไม่มีคาบปัจจุบัน (นอกเวลาเรียน)
+      if (currentPeriod === 0) {
+        // หาคาบถัดไปที่มีการเรียน
+        const nextClass = roomSchedule.find(period => period.subject !== null);
+        if (nextClass) {
+          const nextPeriodTime = timePeriods.find(p => p.period === nextClass.period);
+          return { 
+            status: 'available', 
+            nextPeriod: nextPeriodTime ? nextPeriodTime.start : 'ไม่ระบุ', 
+            subject: null 
+          };
+        }
+        return { status: 'available', nextPeriod: 'ไม่มีการเรียน', subject: null };
+      }
+
+      // ตรวจสอบคาบปัจจุบัน
+      const currentPeriodData = roomSchedule.find(period => period.period === currentPeriod);
+      if (currentPeriodData && currentPeriodData.subject) {
+        // หาคาบถัดไปที่ว่าง
+        const nextAvailablePeriod = roomSchedule.find(period => 
+          period.period > currentPeriod && period.subject === null
+        );
+        const nextPeriodTime = nextAvailablePeriod ? 
+          timePeriods.find(p => p.period === nextAvailablePeriod.period) : null;
+        
+        return { 
+          status: 'occupied', 
+          nextPeriod: nextPeriodTime ? nextPeriodTime.start : 'สิ้นสุดวัน', 
+          subject: currentPeriodData.subject 
+        };
+      } else {
+        // หาคาบถัดไปที่มีการเรียน
+        const nextClass = roomSchedule.find(period => 
+          period.period > currentPeriod && period.subject !== null
+        );
+        const nextPeriodTime = nextClass ? 
+          timePeriods.find(p => p.period === nextClass.period) : null;
+        
+        return { 
+          status: 'available', 
+          nextPeriod: nextPeriodTime ? nextPeriodTime.start : 'ไม่มีการเรียน', 
+          subject: null 
+        };
+      }
+    }
+
+    // Render room schedule
+    function renderRoomSchedule(currentPeriod = 0) {
+      const roomContainer = document.getElementById('room-container');
+      roomContainer.innerHTML = '';
+
+      floors.forEach(floor => {
+        const floorDiv = document.createElement('div');
+        floorDiv.className = 'bg-white rounded-lg p-6 shadow-sm border border-gray-200';
+        
+        floorDiv.innerHTML = `
+          <h3 class="text-lg font-semibold text-gray-700 mb-4 border-b border-gray-200 pb-2">
+            ${floor.name}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            ${floor.rooms.map(roomNumber => {
+              const roomStatus = getRoomStatus(roomNumber, currentPeriod);
+              return createRoomCard(roomNumber, roomStatus);
+            }).join('')}
+          </div>
+        `;
+        
+        roomContainer.appendChild(floorDiv);
+      });
+
+      updateStatistics();
+    }
+
+    // Create room card HTML
+    function createRoomCard(roomNumber, roomData) {
+      const isAvailable = roomData.status === 'available';
+      const statusIcon = isAvailable 
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-green-600">
+             <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>
+           </svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-6 h-6 text-red-600">
+             <circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/>
+           </svg>`;
+
+      const statusBadge = isAvailable
+        ? `<span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-green-600 hover:bg-green-700 text-white mb-2">ว่าง</span>`
+        : `<span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 border-transparent bg-red-600 hover:bg-red-700 text-white mb-2">ใช้งาน</span>`;
+
+      const subjectInfo = roomData.subject 
+        ? `<p><strong>วิชา:</strong> ${roomData.subject}</p>`
+        : '';
+
+      return `
+        <div class="room-card border-purple-200 bg-purple-50 hover:shadow-lg transition-all duration-200 rounded-lg border shadow-sm">
+          <div class="p-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-bold text-lg text-gray-800">${roomNumber}</h3>
+              ${statusIcon}
+            </div>
+            ${statusBadge}
+            <div class="text-sm text-gray-600 space-y-1">
+              <p><strong>คาบถัดไป:</strong> ${roomData.nextPeriod}</p>
+              ${subjectInfo}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Update statistics
+    function updateStatistics() {
+      const currentPeriod = updateCurrentPeriod();
+      let availableCount = 0;
+      let occupiedCount = 0;
+
+      floors.forEach(floor => {
+        floor.rooms.forEach(roomNumber => {
+          const roomStatus = getRoomStatus(roomNumber, currentPeriod);
+          if (roomStatus.status === 'available') {
+            availableCount++;
+          } else {
+            occupiedCount++;
+          }
+        });
+      });
+
+      document.getElementById('available-count').textContent = availableCount;
+      document.getElementById('occupied-count').textContent = occupiedCount;
+      document.getElementById('stat-available').textContent = availableCount;
+      document.getElementById('stat-occupied').textContent = occupiedCount;
+    }
+  </script>
+</body>
+</html>
